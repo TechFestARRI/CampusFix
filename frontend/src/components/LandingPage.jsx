@@ -1,5 +1,4 @@
 import {
-  BLOG_POSTS,
   GALLERY_ITEMS,
   STATS_ITEMS,
 } from '../data/landingContent';
@@ -137,7 +136,7 @@ export default function LandingPage({ onNavigate }) {
       </section>
 
       {/* 5. Gallery: 4 even full-bleed photos in a grid */}
-      <section className="band" aria-labelledby="gallery-heading">
+      <section id="zones" className="band" aria-labelledby="gallery-heading">
         <div className="container">
           <div className="section-opener">
             <h2 id="gallery-heading" className="display-section">
@@ -168,46 +167,7 @@ export default function LandingPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 6. Blog index: 3 posts with title, date, author, and full-bleed photo */}
-      <section id="sprint-notes" className="band" aria-labelledby="blog-heading">
-        <div className="container">
-          <div className="section-opener">
-            <h2 id="blog-heading" className="display-section">
-              Engineering notes
-              <br />
-              from the sprint
-            </h2>
-            <button
-              type="button"
-              className="btn btn-secondary btn-compact"
-              onClick={() => onNavigate('brief')}
-            >
-              View Project Brief
-            </button>
-          </div>
-
-          <div className="blog-grid">
-            {BLOG_POSTS.map((post) => (
-              <article key={post.id} className="blog-card">
-                <div className="blog-thumb-wrap">
-                  <img src={post.image} alt={post.alt} loading="lazy" />
-                </div>
-                <div className="blog-body">
-                  <p className="meta-caption">
-                    {post.date} · {post.author}
-                  </p>
-                  <h3 className="blog-title">{post.title}</h3>
-                  <p className="body-copy" style={{ fontSize: '0.9375rem' }}>
-                    {post.summary}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Closing: Copy beside a full-bleed image, secondary action & intro text */}
+      {/* 6. Closing: Copy beside a full-bleed image, secondary action & intro text */}
       <section className="band" aria-labelledby="closing-heading">
         <div className="container">
           <div className="section-opener">

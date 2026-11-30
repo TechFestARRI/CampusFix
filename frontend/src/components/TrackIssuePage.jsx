@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react';
-import { IS_LIVE_API, getIssueById } from '../api/issuesApi';
+import { getIssueById } from '../api/issuesApi';
 import { CheckIcon, CopyIcon } from './Icons';
 import StatusBadge from './StatusBadge';
-
-const SAMPLE_IDS = [
-  '7f4c9a12-3b8e-4d1a-9f21-8c6e4b1029a1',
-  '3a91e5d0-74c2-48b9-a103-5d2f9e81c4b2',
-  '9c12b4f8-1e67-42d4-8b59-1a7c3d90e2f3',
-];
 
 export default function TrackIssuePage({ initialIssueId = '', onNavigate }) {
   const [queryId, setQueryId] = useState(initialIssueId);
@@ -79,11 +73,7 @@ export default function TrackIssuePage({ initialIssueId = '', onNavigate }) {
               last-updated timestamp.
             </p>
           </div>
-          <span className="mode-pill">
-            {IS_LIVE_API
-              ? 'Live AWS API Gateway'
-              : 'Demo Mode · Local mockApi.js'}
-          </span>
+          <span className="mode-pill">Live AWS API Gateway</span>
         </div>
 
         <form
@@ -102,7 +92,7 @@ export default function TrackIssuePage({ initialIssueId = '', onNavigate }) {
                 type="text"
                 className="field-control"
                 style={{ flex: '1 1 280px' }}
-                placeholder="Paste UUID e.g. 7f4c9a12-3b8e-4d1a-9f21-8c6e4b1029a1"
+                placeholder="Paste your issue tracking UUID"
                 value={queryId}
                 onChange={(e) => setQueryId(e.target.value)}
               />
@@ -116,25 +106,19 @@ export default function TrackIssuePage({ initialIssueId = '', onNavigate }) {
             </div>
           </div>
 
-          {!IS_LIVE_API && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-              <span className="meta-caption">Try sample demo IDs:</span>
-              {SAMPLE_IDS.map((sample, idx) => (
-                <button
-                  key={sample}
-                  type="button"
-                  className="btn btn-secondary btn-compact"
-                  style={{ minHeight: 32, padding: '4px 10px', fontSize: '0.75rem' }}
-                  onClick={() => {
-                    setQueryId(sample);
-                    runLookup(sample);
-                  }}
-                >
-                  Sample #{idx + 1}
-                </button>
-              ))}
-            </div>
-          )}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <span className="meta-caption">
+              Need an active tracking ID?
+            </span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-compact"
+              style={{ minHeight: 32, padding: '4px 10px', fontSize: '0.75rem' }}
+              onClick={() => onNavigate('admin')}
+            >
+              Browse Admin Queue
+            </button>
+          </div>
         </form>
 
         {errorMessage && (

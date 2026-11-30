@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   ISSUE_CATEGORIES,
-  IS_LIVE_API,
   createIssue,
   validateIssuePayload,
 } from '../api/issuesApi';
@@ -70,11 +69,7 @@ export default function ReportIssuePage({ onNavigate }) {
               numbers, roll numbers, or personal details.
             </p>
           </div>
-          <span className="mode-pill">
-            {IS_LIVE_API
-              ? 'Live AWS API Gateway'
-              : 'Demo Mode · Local mockApi.js'}
-          </span>
+          <span className="mode-pill">Live AWS API Gateway</span>
         </div>
 
         {createdIssue ? (
@@ -207,13 +202,13 @@ export default function ReportIssuePage({ onNavigate }) {
                 type="text"
                 className="field-control"
                 placeholder="e.g., Block A - Room 204"
-                maxLength={120}
+                maxLength={150}
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 required
               />
               <span className="field-hint">
-                Specify the block, floor, room, lab, or hostel wing (3–120
+                Specify the block, floor, room, lab, or hostel wing (1–150
                 characters).
               </span>
             </div>
@@ -226,7 +221,7 @@ export default function ReportIssuePage({ onNavigate }) {
                 id="issue-description"
                 className="field-control"
                 placeholder="e.g., Ceiling fan above row 3 is not working."
-                maxLength={500}
+                maxLength={1000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 required

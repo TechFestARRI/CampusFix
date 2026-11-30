@@ -1,18 +1,59 @@
-import {
-  ISSUE_CATEGORIES,
-  ISSUE_STATUSES,
-  computeIssueCounts,
-  mockCreateIssue,
-  mockGetIssueById,
-  mockListIssues,
-  validateIssuePayload,
-} from './mockApi';
+export const ISSUE_CATEGORIES = [
+  'Electrical',
+  'Water',
+  'Cleanliness',
+  'Classroom',
+  'Network',
+  'Other',
+];
 
-export { ISSUE_CATEGORIES, ISSUE_STATUSES, validateIssuePayload };
+export const ISSUE_STATUSES = ['Received', 'In Progress', 'Resolved'];
 
-const RAW_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').trim();
-export const API_BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
-export const IS_LIVE_API = Boolean(API_BASE_URL);
+const LIVE_BACKEND_URL =
+  'https://jmvk86h1h6.execute-api.ap-southeast-2.amazonaws.com';
+
+const ENV_API_URL = (import.meta.env.VITE_API_BASE_URL || '').trim();
+
+export const API_BASE_URL = (ENV_API_URL || LIVE_BACKEND_URL).replace(
+  /\/+$/,
+  ''
+);
+
+export function validateIssuePayload(payload) {
+  const category = String(payload?.category ?? '').trim();
+  const location = String(payload?.location ?? '').trim();
+  const description = String(payload?.description ?? '').trim();
+
+  if (!ISSUE_CATEGORIES.includes(category)) {
+    return { valid: false, error: 'Please select a valid maintenance category.' };
+  }
+  if (!location || location.length > 150) {
+    return {
+      valid: false,
+      error: 'Building / location must be between 1 and 150 characters.',
+    };
+  }
+  if (!description || description.length > 1000) {
+    return {
+      valid: false,
+      error: 'Issue description must be between 1 and 1000 characters.',
+    };
+  }
+  return { valid: true, cleaned: { category, location, description } };
+}
+
+function computeIssueCounts(issues) {
+  return issues.reduce(
+    (acc, item) => {
+      acc.total += 1;
+      if (item.status === 'Received') acc.received += 1;
+      else if (item.status === 'In Progress') acc.inProgress += 1;
+      else if (item.status === 'Resolved') acc.resolved += 1;
+      return acc;
+    },
+    { total: 0, received: 0, inProgress: 0, resolved: 0 }
+  );
+}
 
 async function parseJsonSafe(response) {
   try {
@@ -35,7 +76,7 @@ async function requestLive(path, options = {}) {
     });
   } catch {
     const networkErr = new Error(
-      'Unable to reach the CampusFix API Gateway endpoint. Check your connection or CORS configuration.'
+      'Unable to reach the CampusFix API Gateway endpoint. Verify internet access and API Gateway CORS configuration.'
     );
     networkErr.status = 0;
     throw networkErr;
@@ -54,6 +95,26 @@ async function requestLive(path, options = {}) {
   return data;
 }
 
+function normalizeCounts(data, issues) {
+  if (data?.counts && typeof data.counts.Received === 'number') {
+    return {
+      total:
+        typeof data.totalReports === 'number'
+          ? data.totalReports
+          : issues.length,
+      received: data.counts.Received ?? 0,
+      inProgress: data.counts['In Progress'] ?? 0,
+      resolved: data.counts.Resolved ?? 0,
+    };
+  }
+
+  if (data?.counts && typeof data.counts.total === 'number') {
+    return data.counts;
+  }
+
+  return computeIssueCounts(issues);
+}
+
 /**
  * POST /issues
  */
@@ -65,14 +126,15 @@ export async function createIssue(payload) {
     throw err;
   }
 
-  if (!IS_LIVE_API) {
-    return mockCreateIssue(validation.cleaned);
-  }
-
-  return requestLive('/issues', {
+  const data = await requestLive('/issues', {
     method: 'POST',
     body: JSON.stringify(validation.cleaned),
   });
+
+  if (data?.issue && typeof data.issue === 'object') {
+    return data.issue;
+  }
+  return data;
 }
 
 /**
@@ -86,23 +148,16 @@ export async function getIssueById(issueId) {
     throw err;
   }
 
-  if (!IS_LIVE_API) {
-    return mockGetIssueById(cleaned);
-  }
-
-  return requestLive(`/issues/${encodeURIComponent(cleaned)}`, {
+  const data = await requestLive(`/issues/${encodeURIComponent(cleaned)}`, {
     method: 'GET',
   });
+  return data?.issue ?? data;
 }
 
 /**
  * GET /issues
  */
 export async function listIssues() {
-  if (!IS_LIVE_API) {
-    return mockListIssues();
-  }
-
   const data = await requestLive('/issues', { method: 'GET' });
   const issues = Array.isArray(data)
     ? data
@@ -114,6 +169,6 @@ export async function listIssues() {
 
   return {
     issues,
-    counts: data?.counts || computeIssueCounts(issues),
+    counts: normalizeCounts(data, issues),
   };
 }

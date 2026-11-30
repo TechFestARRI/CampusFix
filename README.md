@@ -10,8 +10,8 @@ A serverless campus maintenance issue-reporting and live UUID tracking applicati
 
 ```text
 CampusFix/
-├── frontend/               # Person B: React + Vite UI (Home, Report, Track, Admin, mockApi)
-├── backend/                # Person A: AWS Lambda handlers & SAM/API Gateway notes (to be added)
+├── frontend/               # Person B: React + Vite UI (Home, Report, Track, Admin)
+├── backend/                # Person A: AWS Lambda handler (lambda_function.py) & API docs
 ├── IDEA_BRIEF.md           # Person B: Problem, users, workflow & impact hypothesis
 ├── README.md               # Setup, API contract, QA checklist & AWS build summary
 └── .gitignore              # Excludes node_modules, dist, and .env credentials
@@ -46,9 +46,9 @@ All frontend and backend components adhere strictly to this DynamoDB schema (par
 
 ## Frontend Setup (Person B)
 
-The `/frontend` app runs locally against `src/api/mockApi.js` out of the box (labeled **Demo Mode**) and switches cleanly to Person A's live AWS API Gateway URL via `VITE_API_BASE_URL`—with zero AWS secrets stored in frontend code.
+The `/frontend` app connects directly to Person A's deployed AWS API Gateway HTTP API (`https://jmvk86h1h6.execute-api.ap-southeast-2.amazonaws.com`). Zero AWS secrets are stored in frontend code.
 
-### 1. Install and Run Locally (Demo Mode)
+### 1. Install and Run Locally
 
 ```bash
 cd frontend
@@ -58,15 +58,15 @@ npm run dev
 
 Open the local URL printed by Vite (default `http://localhost:5173`).
 
-### 2. Connect to Live AWS API Gateway
+### 2. Override API Gateway URL (Optional)
 
-1. Copy `frontend/.env.example` to `frontend/.env`:
+1. Copy `frontend/.env.example` to `frontend/.env` if pointing to a custom stage or gateway URL:
    ```bash
    cp .env.example .env
    ```
-2. Set `VITE_API_BASE_URL` to Person A's HTTP API URL (no trailing slash):
+2. Set `VITE_API_BASE_URL`:
    ```env
-   VITE_API_BASE_URL=https://your-api-id.execute-api.ap-south-1.amazonaws.com
+   VITE_API_BASE_URL=https://jmvk86h1h6.execute-api.ap-southeast-2.amazonaws.com
    ```
 3. Restart `npm run dev` (or configure `VITE_API_BASE_URL` in AWS Amplify Hosting environment variables).
 
@@ -83,14 +83,15 @@ Output is emitted to `frontend/dist/`.
 
 ## AWS Build Summary & Backend Architecture (Person A)
 
-> *Section reserved for Person A to document deployed AWS resources before final submission.*
+See [`backend/README.md`](backend/README.md) and [`backend/lambda_function.py`](backend/lambda_function.py) for full backend details:
 
-- **AWS Region:** `TBD (e.g., ap-south-1)`
-- **Amazon DynamoDB Table:** `CampusFixIssues` (`issueId` String partition key, On-Demand)
-- **IAM Execution Role:** Least-privilege `GetItem`, `PutItem`, `Scan` (+ CloudWatch Logs)
-- **AWS Lambda + API Gateway HTTP API URL:** `TBD`
-- **AWS Amplify Hosting Public URL:** `TBD`
-- **Admin Status Gate (Phase 4 Decision):** Read-only public prototype (Path B) or Cognito JWT Authorizer (Path A)
+- **AWS Region:** `ap-southeast-2` (Sydney)
+- **Amazon DynamoDB Table:** `CampusFixIssues` (`issueId` String partition key)
+- **Runtime & IAM:** Python 3.12 AWS Lambda (`TABLE_NAME` env var) + least-privilege DynamoDB/CloudWatch IAM execution role
+- **Amazon API Gateway (HTTP API) URL:** `https://jmvk86h1h6.execute-api.ap-southeast-2.amazonaws.com`
+- **AWS Amplify Hosting Public URL:** `TBD (Person A connecting /frontend)`
+- **CORS Action Note:** Ensure API Gateway HTTP API CORS allows `http://localhost:5173` (during testing) and the deployed Amplify HTTPS origin with `GET, POST, OPTIONS` and `Content-Type` header.
+- **Admin Status Gate (Phase 4 Decision):** Read-only public prototype (`GET /issues` only; no unauthenticated `PATCH` route exposed).
 
 ---
 

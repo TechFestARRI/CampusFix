@@ -559,62 +559,6 @@ a {
   }
 }
 
-/* Blog Index Section (3 Posts with Full-Bleed Photos) */
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.blog-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius-surface);
-  border: 1px solid var(--hairline);
-  background-color: var(--bg-surface);
-}
-
-.blog-thumb-wrap {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.blog-thumb-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.blog-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.blog-meta {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-
-.blog-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  color: var(--text-primary);
-}
-
-@media (max-width: 960px) {
-  .blog-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Closing Section (Copy Beside Full-Bleed Image) */
 .closing-grid {
   display: grid;

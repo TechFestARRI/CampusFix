@@ -52,35 +52,3 @@ export const GALLERY_ITEMS = [
   },
 ];
 
-export const BLOG_POSTS = [
-  {
-    id: 'contract-lock',
-    title: 'Locking the DynamoDB issueId contract before writing code',
-    date: 'Nov 30, 2026',
-    author: 'Person A & Person B',
-    image: '/images/blog-contract.jpg',
-    alt: 'Campus electrical meter and structured maintenance checklist on a slate desk',
-    summary:
-      'By agreeing on exact JSON keys—issueId, category, location, description, status, createdAt, and updatedAt—frontend and backend progress in parallel without schema rework.',
-  },
-  {
-    id: 'zero-pii-reporting',
-    title: 'Why CampusFix collects zero phone numbers on report forms',
-    date: 'Nov 30, 2026',
-    author: 'Person B',
-    image: '/images/blog-students.jpg',
-    alt: 'Two engineering students reviewing a tablet and campus building floor plan',
-    summary:
-      'Students hesitate to post complaints when personal phone numbers circulate in chat groups. Issuing a UUID v4 tracking ID protects privacy while keeping status verifiable.',
-  },
-  {
-    id: 'mock-to-live-api',
-    title: 'Moving cleanly from mockApi.js to live API Gateway',
-    date: 'Nov 30, 2026',
-    author: 'Person B',
-    image: '/images/blog-walkway.jpg',
-    alt: 'Lit campus walkway outside a brick and concrete academic building at dusk',
-    summary:
-      'Switching VITE_API_BASE_URL connects the exact same validation, loading states, and Copy ID confirmation flow to Person A’s live Lambda endpoints with zero UI rewrites.',
-  },
-];

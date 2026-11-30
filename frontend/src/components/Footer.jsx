@@ -61,8 +61,8 @@ export default function Footer({ onNavigate }) {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('home', 'sprint-notes')}>
-                  Engineering Notes
+                <button type="button" onClick={() => onNavigate('home', 'zones')}>
+                  Campus Zones
                 </button>
               </li>
             </ul>

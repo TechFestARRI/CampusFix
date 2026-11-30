@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { IS_LIVE_API, ISSUE_STATUSES, listIssues } from '../api/issuesApi';
+import { ISSUE_STATUSES, listIssues } from '../api/issuesApi';
 import { CheckIcon, CopyIcon } from './Icons';
 import StatusBadge from './StatusBadge';
 
@@ -66,9 +66,7 @@ export default function AdminDashboardPage({ onNavigate }) {
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
             <span className="mode-pill">
-              {IS_LIVE_API
-                ? 'Live AWS DynamoDB Queue'
-                : 'Sample / Demo Data (mockApi.js)'}
+              Live AWS DynamoDB Queue (ap-southeast-2)
             </span>
             <button
               type="button"
