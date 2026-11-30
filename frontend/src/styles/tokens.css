@@ -1,0 +1,49 @@
+:root {
+  /* Core palette (starting values) */
+  --bg-ground: #0f1012;
+  --bg-surface: #161719;
+  --bg-inverse: #efedef;
+  --hairline: #252729;
+  --hairline-strong: #34373b;
+
+  --text-primary: #faf9fa;
+  --text-secondary: #e5e5e4;
+  --text-muted: #d7d7d6;
+  --text-inverse: #040404;
+
+  --accent: #b4d3ff;
+  --accent-hover: #cbe0ff;
+  --accent-active: #9ec4ff;
+  --accent-label: #040404;
+
+  /* Semantic status indicators (paired with text + icon, never hue-only) */
+  --status-received: #b4d3ff;
+  --status-progress: #f2c97d;
+  --status-resolved: #8be0b0;
+  --status-error: #ffb4b4;
+
+  /* Typography */
+  --font-display: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Hero Display: 47px @ 390px -> 62px @ 1440px */
+  --text-hero: clamp(2.9375rem, 2.589rem + 1.4286vw, 3.875rem);
+  --text-section: clamp(2rem, 1.72rem + 1.1429vw, 2.75rem);
+  --text-subhead: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --page-margin: 24px;
+  --band-top: clamp(64px, 52.1px + 3.05vw, 96px);
+  --band-bottom: clamp(48px, 42.1px + 1.52vw, 64px);
+
+  /* Shapes (Flat, Soft 8px) */
+  --radius-surface: 8px;
+  --radius-control: 8px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+}
