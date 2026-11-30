@@ -47,32 +47,38 @@ def get_timestamp():
 
 
 def is_admin(event):
-    """
-    Verify that the authenticated Cognito user
-    belongs to the CampusFixAdmins group.
-    """
-
-    claims = (
+    authorizer = (
         event.get("requestContext", {})
         .get("authorizer", {})
-        .get("jwt", {})
-        .get("claims", {})
     )
 
-    groups = claims.get("cognito:groups", [])
+    # HTTP API JWT authorizer
+    claims = authorizer.get("jwt", {}).get("claims", {})
 
-    # Cognito group claims may arrive as a JSON string.
-    if isinstance(groups, str):
+    # Fallback for other API Gateway event formats
+    if not claims:
+        claims = authorizer.get("claims", {})
+
+    raw_groups = claims.get("cognito:groups", [])
+
+    if isinstance(raw_groups, str):
         try:
-            groups = json.loads(groups)
-        except json.JSONDecodeError:
-            groups = [groups]
+            raw_groups = json.loads(raw_groups)
+        except (json.JSONDecodeError, TypeError):
+            raw_groups = raw_groups.split(",")
 
-    if not isinstance(groups, list):
-        groups = []
+    if not isinstance(raw_groups, list):
+        raw_groups = []
+
+    groups = [str(group).strip().strip('"') for group in raw_groups]
+
+    print("ADMIN CHECK:", {
+        "admin_group_expected": ADMIN_GROUP,
+        "groups_received": groups,
+        "is_admin": ADMIN_GROUP in groups
+    })
 
     return ADMIN_GROUP in groups
-
 
 def lambda_handler(event, context):
 
