@@ -68,11 +68,11 @@ async function requestLive(path, options = {}) {
   let response;
   try {
     response = await fetch(url, {
+      ...options,
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers || {}),
       },
-      ...options,
     });
   } catch {
     const networkErr = new Error(
@@ -171,4 +171,31 @@ export async function listIssues() {
     issues,
     counts: normalizeCounts(data, issues),
   };
+}
+
+/**
+ * PATCH /issues/{issueId} - Admin-only status update.
+ */
+export async function updateIssueStatus(issueId, status, idToken) {
+  if (!idToken) {
+    const err = new Error('Please sign in as an administrator.');
+    err.status = 401;
+    throw err;
+  }
+  if (!ISSUE_STATUSES.includes(status)) {
+    const err = new Error('Please select a valid issue status.');
+    err.status = 400;
+    throw err;
+  }
+  const cleaned = String(issueId ?? '').trim();
+  if (!cleaned) {
+    const err = new Error('Missing issue ID.');
+    err.status = 400;
+    throw err;
+  }
+  return requestLive(`/issues/${encodeURIComponent(cleaned)}`, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${idToken}` },
+    body: JSON.stringify({ status }),
+  });
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { completeAdminLogin } from './auth/cognito';
 import AdminDashboardPage from './components/AdminDashboardPage';
 import Footer from './components/Footer';
 import Header from './components/Header';
@@ -39,6 +40,11 @@ export default function App() {
   const [trackId, setTrackId] = useState(initial.trackId);
 
   useEffect(() => {
+    completeAdminLogin().catch((error) => {
+      window.dispatchEvent(new CustomEvent('campusfix-auth-error', { detail: error.message }));
+      window.history.replaceState({}, document.title, `${window.location.origin}${window.location.pathname}${window.location.hash}`);
+    });
+
     const onHashChange = () => {
       const next = parseHash();
       setRoute(next.route);
